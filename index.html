@@ -248,13 +248,59 @@
     .btn-primary{padding:7px 18px;background:var(--accent);border:none;border-radius:7px;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
     .btn-secondary{padding:7px 18px;background:transparent;border:1px solid var(--border);border-radius:7px;color:var(--text-dim);font-size:13px;font-weight:600;cursor:pointer}
     .btn-secondary:hover{border-color:var(--text-dim)}
+    /* ── PHONE LAYOUT (Settings → 📱 Phone layout; per device, off by default) ──
+       Everything here hangs off body.phone, so iPads and computers are untouched. */
+    #phone-bar,#phone-more,.phone-only{display:none}
+    body.phone{--header-h:44px;--phone-bar-h:56px}
+    body.phone #tab-bar,body.phone .brand,body.phone .head-gap{display:none}
+    body.phone #phone-title{display:block;flex:1;min-width:0;font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    body.phone .icon-btn{width:38px;height:36px;font-size:16px}
+    body.phone .icon-btn.phone-only.on{display:flex}
+    body.phone #viewport{top:calc(var(--header-h) + env(safe-area-inset-top));bottom:calc(var(--phone-bar-h) + env(safe-area-inset-bottom))}
+    body.phone #phone-bar{display:flex;position:fixed;left:0;right:0;bottom:0;height:calc(var(--phone-bar-h) + env(safe-area-inset-bottom));padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--surface);border-top:1px solid var(--border);z-index:95}
+    .pb-btn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:none;color:var(--text-dim);font-family:inherit;font-size:10.5px;font-weight:600;cursor:pointer;position:relative}
+    .pb-btn .pb-ico{font-size:20px;line-height:1.1}
+    .pb-btn.active{color:var(--accent)}
+    .pb-btn.active::before{content:'';position:absolute;top:0;left:20%;right:20%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
+    .pb-badge{position:absolute;top:4px;left:calc(50% + 7px);background:var(--accent);color:#fff;font-size:10px;font-weight:800;min-width:17px;padding:1px 5px;border-radius:9px}
+    body.phone #phone-more.open{display:flex;position:fixed;inset:0;z-index:94;background:rgba(0,0,0,.55);align-items:flex-end;padding-bottom:calc(var(--phone-bar-h) + env(safe-area-inset-bottom))}
+    .pm-sheet{width:100%;max-height:100%;overflow-y:auto;background:var(--surface);border-radius:16px 16px 0 0;border-top:1px solid var(--border);padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .pm-btn{min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px}
+    .pm-btn span:first-child{font-size:24px;line-height:1}
+    .pm-btn.active{border-color:var(--accent);color:var(--accent)}
+    body.phone .dashboard{padding:12px 12px 24px}
+    body.phone .dash-grid{grid-template-columns:1fr}
+    body.phone .dash-main{flex-direction:column-reverse}
+    body.phone .dash-busy{flex-direction:row!important;width:auto!important}
+    body.phone .dash-busy button{font-size:14px!important;min-width:0}
+    body.phone .co-list{max-height:none}
+    body.phone .online-wrap{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px!important}
+    body.phone .calc-row label{width:100%!important}
+    body.phone .calc-row input{width:66px!important}
+    body.phone .calc-row button{padding:12px 13px!important}
+    body.phone .gmail-thread{padding:12px 10px 18px}
+    /* iOS zooms the whole page in when a field under 16px is tapped */
+    body.phone .gmail-search,body.phone .gmail-compose input,body.phone .gmail-compose textarea,body.phone .edit-row input[type=text],body.phone .edit-row input[type=url],body.phone #item86,body.phone #cmd-find{font-size:16px!important}
+    body.phone #modal{width:100vw;max-height:100%;height:100%;border-radius:0;border:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+    body.phone .edit-row{flex-wrap:wrap}
+    body.phone .edit-row .e-name{flex:1;width:auto;min-width:0}
+    body.phone .edit-row .e-url{order:5;flex:1 1 100%;min-width:0}
+    body.phone .del-btn{width:38px;height:38px}
+    .phone-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-bottom:16px}
+    .phone-row b{font-size:14px}.phone-row small{display:block;font-size:12px;color:var(--text-dim);margin-top:2px}
+    .sw{flex-shrink:0;width:52px;height:30px;border-radius:15px;border:none;background:var(--border);position:relative;cursor:pointer;transition:background .15s}
+    .sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+    .sw[aria-checked=true]{background:var(--accent2)}.sw[aria-checked=true]::after{left:25px}
   </style>
 </head>
 <body>
 <header id="app-header">
   <div class="brand"><span>🗼</span><span>Angeli's Control Tower</span><div class="live-dot"></div></div>
-  <div style="flex:1"></div>
+  <div id="phone-title" class="phone-only"></div>
+  <div class="head-gap" style="flex:1"></div>
   <div class="header-right">
+    <button class="icon-btn phone-only" id="ph-reload" onclick="reloadActive()" title="Reload">⟳</button>
+    <button class="icon-btn phone-only" id="ph-open" onclick="popoutActive()" title="Open in new tab">↗</button>
     <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle light/dark mode">☀️</button>
     <button class="icon-btn" onclick="openSettings()" title="Manage panels">⚙</button>
   </div>
@@ -267,6 +313,8 @@
   </div>
 </nav>
 <div id="viewport"></div>
+<div id="phone-more" onclick="if(event.target===this)togglePhoneMore(false)"></div>
+<nav id="phone-bar"></nav>
 <div id="overlay" onclick="backdropClose(event)">
   <div id="modal">
     <div class="modal-head">
@@ -274,6 +322,8 @@
       <button class="icon-btn" onclick="closeSettings()">✕</button>
     </div>
     <div class="modal-body">
+      <div class="section-label">This device</div>
+      <div class="phone-row"><div><b>📱 Phone layout</b><small>Tabs along the bottom, sized for a phone. Only changes this device.</small></div><button class="sw" id="phone-sw" role="switch" aria-checked="false" aria-label="Phone layout" onclick="togglePhone()"></button></div>
       <div class="section-label">Gmail</div>
       <div id="gmail-status" style="margin-bottom:16px"></div>
       <div class="section-label">Panels — check ↗ for apps that block embedding</div>
@@ -1118,7 +1168,28 @@ function renderCompose(){
 }
 // Unregister any stale service workers
 if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));}
-function renderTabs(){const list=document.getElementById('tab-list');const unread=(gmailTab.emails||[]).filter(e=>e.unread).length;const badge=n=>n?` <span style="display:inline-block;background:var(--accent);color:#fff;padding:1px 8px;border-radius:10px;font-size:11px;margin-left:6px;font-weight:800;vertical-align:middle">${n}</span>`:'';list.innerHTML=`<div class="tab ${activeTab===DASH?'active':''}" onclick="switchTab('${DASH}')">📊 Dashboard</div>`+cfg.panels.map(p=>`<div class="tab ${activeTab===p.id?'active':''}" onclick="switchTab(${p.id})">${esc(p.name)}${p.id===3?badge(unread):''}</div>`).join('')+`<div class="tab ${activeTab===ONLINE?'active':''}" onclick="switchTab('${ONLINE}')">🤖 Jarvis</div>`+`<div class="tab tab-add" onclick="openSettings()" title="Add panel">＋</div>`}
+function renderTabs(){const list=document.getElementById('tab-list');const unread=(gmailTab.emails||[]).filter(e=>e.unread).length;const badge=n=>n?` <span style="display:inline-block;background:var(--accent);color:#fff;padding:1px 8px;border-radius:10px;font-size:11px;margin-left:6px;font-weight:800;vertical-align:middle">${n}</span>`:'';list.innerHTML=`<div class="tab ${activeTab===DASH?'active':''}" onclick="switchTab('${DASH}')">📊 Dashboard</div>`+cfg.panels.map(p=>`<div class="tab ${activeTab===p.id?'active':''}" onclick="switchTab(${p.id})">${esc(p.name)}${p.id===3?badge(unread):''}</div>`).join('')+`<div class="tab ${activeTab===ONLINE?'active':''}" onclick="switchTab('${ONLINE}')">🤖 Jarvis</div>`+`<div class="tab tab-add" onclick="openSettings()" title="Add panel">＋</div>`;renderPhoneBar(unread)}
+// ── PHONE LAYOUT ──────────────────────────────────────────────────
+// The bar holds the four most-used tabs; everything else is behind More. Drawn with the normal tabs so
+// the two can never disagree; CSS (body.phone) decides which one shows.
+const PHONE_PINS=[DASH,1,3,4];
+function phoneTabs(){return [{id:DASH,emoji:'📊',name:'Dashboard'},...cfg.panels,{id:ONLINE,emoji:'🤖',name:'Jarvis'}]}
+function renderPhoneBar(unread){
+  const all=phoneTabs(),pins=all.filter(t=>PHONE_PINS.includes(t.id)),rest=all.filter(t=>!PHONE_PINS.includes(t.id));
+  const arg=id=>typeof id==='number'?id:`'${id}'`;
+  const go=t=>`togglePhoneMore(false);if(activeTab!==${arg(t.id)})switchTab(${arg(t.id)})`;
+  document.getElementById('phone-bar').innerHTML=pins.map(t=>`<button class="pb-btn ${t.id===activeTab?'active':''}" onclick="${go(t)}"><span class="pb-ico">${esc(t.emoji)}</span><span>${esc(t.name)}</span>${t.id===3&&unread?`<span class="pb-badge">${unread}</span>`:''}</button>`).join('')
+    +`<button class="pb-btn ${rest.some(t=>t.id===activeTab)?'active':''}" onclick="togglePhoneMore()"><span class="pb-ico">☰</span><span>More</span></button>`;
+  document.getElementById('phone-more').innerHTML=`<div class="pm-sheet">${rest.map(t=>`<button class="pm-btn ${t.id===activeTab?'active':''}" onclick="${go(t)}"><span>${esc(t.emoji)}</span><span>${esc(t.name)}</span></button>`).join('')}</div>`;
+  const cur=all.find(t=>t.id===activeTab);
+  document.getElementById('phone-title').textContent=cur?cur.name:'Control Tower';
+  // Reload / open-in-new-tab only do something on a tab that is an embedded page
+  const embedded=!!(cur&&typeof cur.id==='number'&&cur.url&&!cur.launcher&&cur.id!==3&&cur.id!==8);
+  ['ph-reload','ph-open'].forEach(i=>document.getElementById(i).classList.toggle('on',embedded));
+}
+function togglePhoneMore(open){document.getElementById('phone-more').classList.toggle('open',open)}
+function applyPhone(on){document.body.classList.toggle('phone',on);document.getElementById('phone-sw').setAttribute('aria-checked',on?'true':'false');if(!on)togglePhoneMore(false)}
+function togglePhone(){const on=!document.body.classList.contains('phone');try{localStorage.setItem('angeli_tower_phone',on?'1':'0')}catch(e){}applyPhone(on)}
 function renderViewport(){if(activeTab===ONLINE){document.getElementById('viewport').innerHTML=onlineHTML();renderChat();if(ordersKey())loadCmdConsole();return}if(activeTab===DASH){document.getElementById('viewport').innerHTML=dashboardHTML();return}const p=cfg.panels.find(x=>x.id===activeTab);if(!p){document.getElementById('viewport').innerHTML='';return}document.getElementById('viewport').innerHTML=bodyHTML(p);if(activeTab===3)restoreGmailListScroll()}
 
 // ── ONLINE TAB: Otter command bridge ───────────────────────────────
@@ -1129,7 +1200,7 @@ function cmdAgo(iso){if(!iso)return'never';const s=Math.round((Date.now()-new Da
 function onlineHTML(){
   const mgr=!!ordersKey();
   return `
-  <div style="max-width:760px;margin:0 auto;padding:4px">
+  <div class="online-wrap" style="max-width:760px;margin:0 auto;padding:4px">
     <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px">
       <h2 style="margin:0;font-size:24px;font-weight:800">🤖 Jarvis</h2>
       <span style="font-size:13px;color:var(--text-dim)">Ask about hours, catering, specials, parties…</span>
@@ -1372,7 +1443,7 @@ function dashboardHTML(){
           <div id="dash-clock-date" style="font-size:14px;color:var(--text-dim);font-weight:600">${_dateStr}</div>
         </div>
         <!-- Reservations + Upcoming Catering cards removed for now (re-add from git history) -->
-        <div style="grid-column:1/-1;display:flex;gap:14px;align-items:stretch">
+        <div class="dash-main" style="grid-column:1/-1;display:flex;gap:14px;align-items:stretch">
           <div class="dash-card" style="flex:1;min-width:0;padding:0;overflow:hidden">
             <div class="dc-head" style="padding:12px 16px 10px;border-bottom:1px solid var(--border)">
               <div class="dc-title"><span class="dc-title-ico">🛵</span>Online Orders <span style="color:var(--accent2);font-weight:800;font-size:9px;letter-spacing:.06em;margin-left:2px">● LIVE</span></div>
@@ -1380,7 +1451,7 @@ function dashboardHTML(){
             </div>
             <div id="live-orders-list">${liveOrdersHTML()}</div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:10px;width:220px;flex-shrink:0">
+          <div class="dash-busy" style="display:flex;flex-direction:column;gap:10px;width:220px;flex-shrink:0">
             <button onclick="setBusy('normal')" id="btn-normal" style="flex:1;min-height:78px;border:none;border-radius:16px;cursor:pointer;font-family:inherit;font-weight:800;font-size:19px;color:#06351a;background:linear-gradient(160deg,#4ade80,#22c55e);box-shadow:${busyRing('normal')}0 4px 14px rgba(34,197,94,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px">✅<span>Normal</span><span style="font-size:12px;font-weight:700;opacity:.75">20 min</span></button>
             <button onclick="setBusy('busy')" id="btn-busy" style="flex:1;min-height:78px;border:none;border-radius:16px;cursor:pointer;font-family:inherit;font-weight:800;font-size:19px;color:#3a2a00;background:linear-gradient(160deg,#ffd24a,#f5a623);box-shadow:${busyRing('busy')}0 4px 14px rgba(245,166,35,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px">😅<span>Busy Mode</span><span style="font-size:12px;font-weight:700;opacity:.75">25 min</span></button>
             <button onclick="setBusy('really')" id="btn-really" style="flex:1;min-height:78px;border:none;border-radius:16px;cursor:pointer;font-family:inherit;font-weight:800;font-size:19px;color:#fff;background:linear-gradient(160deg,#ff5a5a,#d11f1f);box-shadow:${busyRing('really')}0 4px 14px rgba(209,31,31,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px">🔥<span>Really Busy</span><span style="font-size:12px;font-weight:700;opacity:.85">35 min</span></button>
@@ -1433,7 +1504,7 @@ function popoutActive(){doOpen(activeTab)}
 let calcAmPm={start:'AM',end:'PM'};
 function _calcRow(label,key){
   return `
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+    <div class="calc-row" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
       <label style="font-size:11px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.6px;width:48px">${label}</label>
       <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" id="calc-${key}-h" oninput="_calcSanitize(this);updateCalc()" onfocus="this.select()" style="width:84px;font-size:26px;padding:12px 6px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;font-variant-numeric:tabular-nums;text-align:center;font-weight:600">
       <span style="font-size:24px;color:var(--text-dim);font-weight:700">:</span>
@@ -1580,6 +1651,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 function applyTheme(light){document.body.classList.toggle('light',light);document.getElementById('theme-btn').textContent=light?'🌙':'☀️';document.querySelector('meta[name="theme-color"]').setAttribute('content',light?'#f5f6fa':'#0b0e14')}
 function toggleTheme(){const light=!document.body.classList.contains('light');localStorage.setItem('angeli_tower_theme',light?'light':'dark');applyTheme(light)}
 applyTheme(localStorage.getItem('angeli_tower_theme')==='light');
+applyPhone((()=>{try{return localStorage.getItem('angeli_tower_phone')==='1'}catch(e){return false}})());
 renderAll();
 // Preload data for whichever tab is active on launch
 window.addEventListener('load',()=>{setTimeout(()=>{

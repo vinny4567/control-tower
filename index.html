@@ -274,6 +274,7 @@
     .xm-t button+button{border-left:1px solid var(--border)}
     .xm-t .h{background:#dc2626;color:#fff}.xm-t .c{background:#2563eb;color:#fff}
     .xm-print{display:none}
+    .xm-fix{display:flex;gap:8px;padding:0 10px 10px 12px}.xm-fix .xm-btn{flex:1;padding:0 8px;font-size:13px}
     #xm-form{display:none;position:fixed;inset:0;z-index:210;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px}
     #xm-form.open{display:flex}
     .xm-card{width:min(420px,100%);max-height:100%;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px}
@@ -287,7 +288,7 @@
       body.xmas-on>*:not(#viewport){display:none!important}
       body.xmas-on #viewport{position:static!important;overflow:visible!important;background:#fff!important}
       body.xmas-on .xm{height:auto;overflow:visible;padding:0;color:#000}
-      body.xmas-on .xm-head .xm-btn,body.xmas-on .xm-t,body.xmas-on .xm-who small.ph,body.xmas-on .xm-nokey{display:none!important}
+      body.xmas-on .xm-head .xm-btn,body.xmas-on .xm-t,body.xmas-on .xm-who small.ph,body.xmas-on .xm-nokey,body.xmas-on .xm-fix{display:none!important}
       body.xmas-on .xm-grid{columns:5;column-gap:8px}
       body.xmas-on .xm-slot,body.xmas-on .xm-slot h3,body.xmas-on .xm-count,body.xmas-on .xm-warn{background:#fff;color:#000;border-color:#999}
       body.xmas-on .xm-slot{border-radius:0;margin-bottom:8px}
@@ -1249,7 +1250,9 @@ function renderViewport(){document.body.classList.toggle('xmas-on',activeTab===X
 // Fills itself from the catering orders for Dec 24. Hot/cold marks, notes and hand-added pickups live
 // on the server behind the sync key (the Watch Tower's `ct_kv_key`, same origin so already here on a
 // device that uses it). ⚠️ PUBLIC REPO: no names and no key in this file, ever.
-// Marking hot/cold here does NOT change the order or its ticket — a mismatch is flagged instead.
+// Tapping Hot/Cold on a catering pickup ALSO changes that order, so its ticket says PICKUP COLD or stops
+// saying it. It never prints by itself: if the ticket was already on paper the row says so (`paper` =
+// what the paper says, kept by the server) and offers "Print new ticket" or "Already fixed".
 const XM_API='https://order.angeliscatering.com/api/xmas/';
 const xmYear=()=>new Date().getFullYear();
 const xmKey=()=>{try{return localStorage.getItem('ct_kv_key')||''}catch(e){return ''}};
@@ -1297,14 +1300,15 @@ function xmRows(){
     const id=String(o.id),m=M[id]||{},cold=!!o.pickupCold||/PICKUP COLD/.test(o.orderDesc||'');
     const del=!!(o.isDelivery||o.isRoundTrip||/deliver|round/i.test(o.serviceType||''));
     rows.push({id,name:o.name||'(no name)',phone:o.phone||'',time:xmTime(o),kind:del?'Delivery':'Pickup',temp:m.temp||(cold?'cold':''),note:m.note||'',
-      bad:!del&&m.temp==='hot'&&cold?'order says PICKUP COLD':!del&&m.temp==='cold'&&!cold?'ticket doesn’t say cold':''});
+      old:!del&&m.paper&&m.paper!==(cold?'cold':'hot')?m.paper:'',
+      bad:!del&&m.temp==='hot'&&cold?'the order says COLD. Tap Hot to fix it':!del&&m.temp==='cold'&&!cold?'the order doesn’t say cold. Tap Cold to fix it':''});
   });
   Object.keys(M).filter(k=>k[0]==='x').forEach(k=>rows.push({id:k,extra:true,phone:'',bad:'',...M[k]}));
   return rows.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||a.name.localeCompare(b.name));
 }
 function xmRowHTML(r,showTime){
   const t=r.temp,lock=xmMarks===null?'disabled':'';
-  return `<div class="xm-row"><div class="xm-who" onclick="xmOpen('${esc(r.id)}')"><b>${showTime?esc(xm12(r.time))+' ':''}${esc(r.name)}</b>${r.kind==='Pickup'?` <span class="xm-print">${t?t.toUpperCase():'HOT/COLD?'}</span>`:''}${r.note?` <small>(${esc(r.note)})</small>`:''}${r.phone?`<small class="ph">${esc(r.phone)}</small>`:''}${r.bad?`<small class="xm-bad">⚠ ${esc(r.bad)}</small>`:''}</div>${r.kind==='Pickup'?`<div class="xm-t"><button ${lock} class="${t==='hot'?'h':''}" onclick="xmTemp('${esc(r.id)}','hot')">Hot</button><button ${lock} class="${t==='cold'?'c':''}" onclick="xmTemp('${esc(r.id)}','cold')">Cold</button></div>`:''}</div>`;
+  return `<div class="xm-row"><div class="xm-who" onclick="xmOpen('${esc(r.id)}')"><b>${showTime?esc(xm12(r.time))+' ':''}${esc(r.name)}</b>${r.kind==='Pickup'?` <span class="xm-print">${t?t.toUpperCase():'HOT/COLD?'}</span>`:''}${r.note?` <small>(${esc(r.note)})</small>`:''}${r.phone?`<small class="ph">${esc(r.phone)}</small>`:''}${r.bad?`<small class="xm-bad">⚠ ${esc(r.bad)}</small>`:''}${r.old?`<small class="xm-bad">⚠ The printed ticket ${r.old==='cold'?'still says COLD':'doesn’t say cold'}</small>`:''}</div>${r.kind==='Pickup'?`<div class="xm-t"><button ${lock} class="${t==='hot'?'h':''}" onclick="xmTemp('${esc(r.id)}','hot')">Hot</button><button ${lock} class="${t==='cold'?'c':''}" onclick="xmTemp('${esc(r.id)}','cold')">Cold</button></div>`:''}</div>${r.old?`<div class="xm-fix"><button class="xm-btn go" ${lock||(xmBusy[r.id]?'disabled':'')} onclick="xmTicket('${esc(r.id)}')">${xmBusy[r.id]?'Working…':'Print new ticket'}</button><button class="xm-btn" ${lock||(xmBusy[r.id]?'disabled':'')} onclick="xmTicket('${esc(r.id)}',true)">Already fixed</button></div>`:''}`;
 }
 function xmHTML(){
   const rows=xmRows(),pk=rows.filter(r=>r.kind==='Pickup'),dl=rows.filter(r=>r.kind==='Delivery'),dn=rows.filter(r=>r.kind==='Dinner');
@@ -1338,20 +1342,43 @@ async function xmSaveKey(){
   }catch(e){msg('No connection. Try again.')}
 }
 // Save one entry; the server merges it and answers with the whole sheet, which is what gets drawn.
-async function xmSave(id,entry){
+async function xmSave(id,entry,ticket){
   xmWriting++;xmSeq++;
   try{
-    const r=await fetch(XM_API+xmYear(),{method:'POST',headers:{'Content-Type':'application/json','x-sync-token':xmKey()},body:JSON.stringify({id,entry})});
+    const r=await fetch(XM_API+xmYear(),{method:'POST',headers:{'Content-Type':'application/json','x-sync-token':xmKey()},body:JSON.stringify({id,entry,ticket:!!ticket})});
     const d=await r.json().catch(()=>({}));
     if(!r.ok)throw new Error(d.error||'the server answered '+r.status);
-    xmMarks=d.entries;xmMarksErr='';return '';
+    xmMarks=d.entries;xmMarksErr='';
+    if(d.order)(xmOrders||[]).forEach(o=>{if(String(o.id)===String(d.order.id))Object.assign(o,d.order)});
+    return '';
   }catch(e){return e.message||'no connection'}
   finally{xmWriting--;xmPaint()}
 }
+const xmBusy={};
 async function xmTemp(id,t){
-  const cur=xmRows().find(r=>r.id===id);if(!cur)return;
-  const e={...((xmMarks||{})[id]||{}),temp:((xmMarks||{})[id]||{}).temp===t?'':t};
-  const err=await xmSave(id,e);if(err)alert('Not saved: '+err);
+  const cur=xmRows().find(r=>r.id===id);if(!cur||xmBusy[id])return;
+  const m=(xmMarks||{})[id]||{},again=m.temp===t&&!cur.bad;
+  // A second tap clears a mark. Not on a cold order: its ticket says cold, so "not sure" would be a lie. Tap Hot.
+  if(again&&t==='cold'&&!cur.extra)return;
+  xmBusy[id]=1;
+  const err=await xmSave(id,{...m,temp:again?'':t},!cur.extra&&!again);
+  delete xmBusy[id];xmPaint();
+  if(err){alert('Not saved: '+err);xmLoad()}
+}
+// The paper in the kitchen is out of date: print fresh copies, or record that someone already fixed it.
+async function xmTicket(id,fixed){
+  const cur=xmRows().find(r=>r.id===id);if(!cur||xmBusy[id])return;
+  const say=cur.old==='cold'?'HOT':'COLD';
+  if(!confirm(fixed?'Has the paper ticket for '+cur.name+' already been changed to '+say+'?':'Print new kitchen tickets for '+cur.name+' ('+say+')? Throw away the old ones.'))return;
+  xmBusy[id]=1;xmWriting++;xmSeq++;xmPaint();let err='';
+  try{
+    const r=await fetch(XM_API+xmYear()+'/ticket',{method:'POST',headers:{'Content-Type':'application/json','x-sync-token':xmKey()},body:JSON.stringify({id,printed:!!fixed})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error||'the server answered '+r.status);
+    xmMarks=d.entries;
+  }catch(e){err=e.message||'no connection'}
+  delete xmBusy[id];xmWriting--;xmPaint();
+  if(err){alert((fixed?'Not saved: ':'Check the printer before trying again: ')+err);xmLoad()}
 }
 let xmEditing=null;
 function xmOpen(id){

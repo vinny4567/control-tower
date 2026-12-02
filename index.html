@@ -248,6 +248,57 @@
     .btn-primary{padding:7px 18px;background:var(--accent);border:none;border-radius:7px;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
     .btn-secondary{padding:7px 18px;background:transparent;border:1px solid var(--border);border-radius:7px;color:var(--text-dim);font-size:13px;font-weight:600;cursor:pointer}
     .btn-secondary:hover{border-color:var(--text-dim)}
+    /* ── XMAS EVE SHEET ── */
+    .xm{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 40px}
+    .xm-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .xm-head h2{font-size:22px;font-weight:800;margin-right:auto}
+    .xm-btn{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+    .xm-btn.go{background:var(--accent);border-color:var(--accent);color:#fff}
+    .xm-counts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .xm-count{padding:7px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:14px;font-weight:700}
+    .xm-count b{font-size:18px;margin-right:4px}
+    .xm-count.hot b{color:#ef4444}.xm-count.cold b{color:#3b82f6}.xm-count.ask b{color:#f59e0b}
+    .xm-warn{border:2px solid #f59e0b;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.45;background:var(--surface)}
+    .xm-warn input{font-size:16px;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);min-width:0;flex:1 1 180px}
+    .xm-grid{columns:300px;column-gap:14px}
+    .xm-slot{break-inside:avoid;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}
+    .xm-slot h3{display:flex;justify-content:space-between;align-items:baseline;background:var(--surface2);padding:8px 12px;font-size:17px;font-weight:800}
+    .xm-slot h3 small{font-size:12px;font-weight:600;color:var(--text-dim)}
+    .xm-row{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;border-top:1px solid var(--border)}
+    .xm-who{flex:1;min-width:0;cursor:pointer}
+    .xm-who b{display:block;font-size:15px;overflow-wrap:anywhere}
+    .xm-who small{display:block;font-size:12px;color:var(--text-dim);overflow-wrap:anywhere}
+    .xm-who .xm-bad{color:#f59e0b;font-weight:700}
+    .xm-t{display:flex;flex-shrink:0;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+    .xm-t button{width:50px;height:40px;border:none;background:var(--bg);color:var(--text-dim);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+    .xm-t button+button{border-left:1px solid var(--border)}
+    .xm-t .h{background:#dc2626;color:#fff}.xm-t .c{background:#2563eb;color:#fff}
+    .xm-print{display:none}
+    #xm-form{display:none;position:fixed;inset:0;z-index:210;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px}
+    #xm-form.open{display:flex}
+    .xm-card{width:min(420px,100%);max-height:100%;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px}
+    .xm-card label{display:block;font-size:12px;font-weight:700;color:var(--text-dim);margin:12px 0 5px}
+    .xm-card input,.xm-card select{width:100%;font-size:16px;font-family:inherit;padding:11px 12px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+    .xm-card .xm-err{color:#f87171;font-size:13px;min-height:18px;margin-top:10px}
+    .xm-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+    @media print{
+      @page{size:landscape;margin:8mm}
+      body.xmas-on,html:has(body.xmas-on){height:auto!important;overflow:visible!important;background:#fff!important;color:#000!important}
+      body.xmas-on>*:not(#viewport){display:none!important}
+      body.xmas-on #viewport{position:static!important;overflow:visible!important;background:#fff!important}
+      body.xmas-on .xm{height:auto;overflow:visible;padding:0;color:#000}
+      body.xmas-on .xm-head .xm-btn,body.xmas-on .xm-t,body.xmas-on .xm-who small.ph,body.xmas-on .xm-nokey{display:none!important}
+      body.xmas-on .xm-grid{columns:5;column-gap:8px}
+      body.xmas-on .xm-slot,body.xmas-on .xm-slot h3,body.xmas-on .xm-count,body.xmas-on .xm-warn{background:#fff;color:#000;border-color:#999}
+      body.xmas-on .xm-slot{border-radius:0;margin-bottom:8px}
+      body.xmas-on .xm-slot h3{background:#ccc;padding:2px 6px;font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      body.xmas-on .xm-row{padding:1px 6px;border-color:#ddd}
+      body.xmas-on .xm-who{font-size:11px;line-height:1.2}
+      body.xmas-on .xm-head{margin-bottom:4px}body.xmas-on .xm-counts{margin-bottom:6px}body.xmas-on .xm-count{padding:1px 8px;font-size:12px}body.xmas-on .xm-count b{font-size:13px}
+      body.xmas-on .xm-who b{font-size:11px;font-weight:500;display:inline}body.xmas-on .xm-who small{display:inline;font-size:10px;color:#000}
+      body.xmas-on .xm-print{display:inline;font-size:11px;font-weight:800}
+      body.xmas-on .xm-count b{color:#000!important}
+    }
     /* ── PHONE LAYOUT (Settings → 📱 Phone layout; per device, off by default) ──
        Everything here hangs off body.phone, so iPads and computers are untouched. */
     #phone-bar,#phone-more,.phone-only{display:none}
@@ -315,6 +366,7 @@
 <div id="viewport"></div>
 <div id="phone-more" onclick="if(event.target===this)togglePhoneMore(false)"></div>
 <nav id="phone-bar"></nav>
+<div id="xm-form"></div>
 <div id="overlay" onclick="backdropClose(event)">
   <div id="modal">
     <div class="modal-head">
@@ -395,6 +447,7 @@ function loadCfg(){try{const r=localStorage.getItem(KEY);if(r){const c=JSON.pars
 function saveCfg(){localStorage.setItem(KEY,JSON.stringify(cfg))}
 const DASH='dashboard';
 const ONLINE='online';
+const XMAS='xmas';
 const CMD_API='https://jarvis-voicejarvis-voice.onrender.com/cmd';
 let cmdConsoleTimer=null;
 let cfg=loadCfg(),focused=null,editing=null,activeTab=cfg.activeTab||DASH;
@@ -1168,12 +1221,12 @@ function renderCompose(){
 }
 // Unregister any stale service workers
 if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));}
-function renderTabs(){const list=document.getElementById('tab-list');const unread=(gmailTab.emails||[]).filter(e=>e.unread).length;const badge=n=>n?` <span style="display:inline-block;background:var(--accent);color:#fff;padding:1px 8px;border-radius:10px;font-size:11px;margin-left:6px;font-weight:800;vertical-align:middle">${n}</span>`:'';list.innerHTML=`<div class="tab ${activeTab===DASH?'active':''}" onclick="switchTab('${DASH}')">📊 Dashboard</div>`+cfg.panels.map(p=>`<div class="tab ${activeTab===p.id?'active':''}" onclick="switchTab(${p.id})">${esc(p.name)}${p.id===3?badge(unread):''}</div>`).join('')+`<div class="tab ${activeTab===ONLINE?'active':''}" onclick="switchTab('${ONLINE}')">🤖 Jarvis</div>`+`<div class="tab tab-add" onclick="openSettings()" title="Add panel">＋</div>`;renderPhoneBar(unread)}
+function renderTabs(){const list=document.getElementById('tab-list');const unread=(gmailTab.emails||[]).filter(e=>e.unread).length;const badge=n=>n?` <span style="display:inline-block;background:var(--accent);color:#fff;padding:1px 8px;border-radius:10px;font-size:11px;margin-left:6px;font-weight:800;vertical-align:middle">${n}</span>`:'';list.innerHTML=`<div class="tab ${activeTab===DASH?'active':''}" onclick="switchTab('${DASH}')">📊 Dashboard</div>`+cfg.panels.map(p=>`<div class="tab ${activeTab===p.id?'active':''}" onclick="switchTab(${p.id})">${esc(p.name)}${p.id===3?badge(unread):''}</div>`).join('')+`<div class="tab ${activeTab===XMAS?'active':''}" onclick="switchTab('${XMAS}')">🎄 Xmas Eve</div>`+`<div class="tab ${activeTab===ONLINE?'active':''}" onclick="switchTab('${ONLINE}')">🤖 Jarvis</div>`+`<div class="tab tab-add" onclick="openSettings()" title="Add panel">＋</div>`;renderPhoneBar(unread)}
 // ── PHONE LAYOUT ──────────────────────────────────────────────────
 // The bar holds the four most-used tabs; everything else is behind More. Drawn with the normal tabs so
 // the two can never disagree; CSS (body.phone) decides which one shows.
 const PHONE_PINS=[DASH,1,3,4];
-function phoneTabs(){return [{id:DASH,emoji:'📊',name:'Dashboard'},...cfg.panels,{id:ONLINE,emoji:'🤖',name:'Jarvis'}]}
+function phoneTabs(){return [{id:DASH,emoji:'📊',name:'Dashboard'},...cfg.panels,{id:XMAS,emoji:'🎄',name:'Xmas Eve'},{id:ONLINE,emoji:'🤖',name:'Jarvis'}]}
 function renderPhoneBar(unread){
   const all=phoneTabs(),pins=all.filter(t=>PHONE_PINS.includes(t.id)),rest=all.filter(t=>!PHONE_PINS.includes(t.id));
   const arg=id=>typeof id==='number'?id:`'${id}'`;
@@ -1190,7 +1243,155 @@ function renderPhoneBar(unread){
 function togglePhoneMore(open){document.getElementById('phone-more').classList.toggle('open',open)}
 function applyPhone(on){document.body.classList.toggle('phone',on);document.getElementById('phone-sw').setAttribute('aria-checked',on?'true':'false');if(!on)togglePhoneMore(false)}
 function togglePhone(){const on=!document.body.classList.contains('phone');try{localStorage.setItem('angeli_tower_phone',on?'1':'0')}catch(e){}applyPhone(on)}
-function renderViewport(){if(activeTab===ONLINE){document.getElementById('viewport').innerHTML=onlineHTML();renderChat();if(ordersKey())loadCmdConsole();return}if(activeTab===DASH){document.getElementById('viewport').innerHTML=dashboardHTML();return}const p=cfg.panels.find(x=>x.id===activeTab);if(!p){document.getElementById('viewport').innerHTML='';return}document.getElementById('viewport').innerHTML=bodyHTML(p);if(activeTab===3)restoreGmailListScroll()}
+function renderViewport(){document.body.classList.toggle('xmas-on',activeTab===XMAS);if(activeTab===XMAS){document.getElementById('viewport').innerHTML='<div class="xm" id="xm-body"></div>';xmPaint();return}if(activeTab===ONLINE){document.getElementById('viewport').innerHTML=onlineHTML();renderChat();if(ordersKey())loadCmdConsole();return}if(activeTab===DASH){document.getElementById('viewport').innerHTML=dashboardHTML();return}const p=cfg.panels.find(x=>x.id===activeTab);if(!p){document.getElementById('viewport').innerHTML='';return}document.getElementById('viewport').innerHTML=bodyHTML(p);if(activeTab===3)restoreGmailListScroll()}
+
+// ── XMAS EVE: pickup time sheet ───────────────────────────────────
+// Fills itself from the catering orders for Dec 24. Hot/cold marks, notes and hand-added pickups live
+// on the server behind the sync key (the Watch Tower's `ct_kv_key`, same origin so already here on a
+// device that uses it). ⚠️ PUBLIC REPO: no names and no key in this file, ever.
+// Marking hot/cold here does NOT change the order or its ticket — a mismatch is flagged instead.
+const XM_API='https://order.angeliscatering.com/api/xmas/';
+const xmYear=()=>new Date().getFullYear();
+const xmKey=()=>{try{return localStorage.getItem('ct_kv_key')||''}catch(e){return ''}};
+let xmOrders=null,xmOrdersErr='',xmMarks=null,xmMarksErr='',xmWriting=0,xmSeq=0;
+function xmLoad(){xmLoadOrders();xmLoadMarks()}
+async function xmLoadOrders(){
+  try{
+    const r=await fetch(CATERING_ORDERS_API+'?_='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error('the server answered '+r.status);
+    const d=await r.json();if(!Array.isArray(d))throw new Error('unexpected answer');
+    xmOrders=d.filter(xmIsEve);xmOrdersErr='';
+  }catch(e){xmOrdersErr=e.message||'no connection'}
+  xmPaint();
+}
+async function xmLoadMarks(){
+  if(!xmKey()){xmMarksErr='nokey';xmPaint();return}
+  if(xmWriting)return;
+  const seq=xmSeq;
+  try{
+    const r=await fetch(XM_API+xmYear()+'?_='+Date.now(),{cache:'no-store',headers:{'x-sync-token':xmKey()}});
+    if(r.status===401){xmMarksErr='badkey';xmPaint();return}
+    if(!r.ok)throw new Error('the server answered '+r.status);
+    const d=await r.json();
+    if(seq!==xmSeq)return;               // something was saved while this was in the air: it is older
+    xmMarks=d.entries||{};xmMarksErr='';
+  }catch(e){xmMarksErr=e.message||'no connection'}
+  xmPaint();
+}
+function xmIsEve(o){
+  if(o.type==='party-booking'||/^party-/.test(String(o.id)))return false;
+  const want=xmYear()+'-12-24';
+  if(o.eventDateRaw){const d=new Date(o.eventDateRaw);return !isNaN(d)&&d.toLocaleDateString('en-CA',{timeZone:'America/Chicago'})===want}
+  // An online order rebuilt from its payment has no raw date, only "December 24"
+  return /\b(dec(ember)?\.? 24|12\/24)\b/i.test(o.dateFormatted||'')&&String(o.createdAt||'').slice(0,4)===String(xmYear());
+}
+function xmTime(o){
+  if(/^\d\d:\d\d$/.test(o.eventTimeValue||''))return o.eventTimeValue;
+  const m=String(o.eventTime||'').match(/(\d{1,2}):(\d\d)\s*([ap])/i);
+  return m?String(+m[1]%12+(/p/i.test(m[3])?12:0)).padStart(2,'0')+':'+m[2]:'';
+}
+const xm12=t=>t?((+t.slice(0,2)%12)||12)+t.slice(2):'No time';
+function xmRows(){
+  const M=xmMarks||{},rows=[];
+  (xmOrders||[]).forEach(o=>{
+    const id=String(o.id),m=M[id]||{},cold=!!o.pickupCold||/PICKUP COLD/.test(o.orderDesc||'');
+    const del=!!(o.isDelivery||o.isRoundTrip||/deliver|round/i.test(o.serviceType||''));
+    rows.push({id,name:o.name||'(no name)',phone:o.phone||'',time:xmTime(o),kind:del?'Delivery':'Pickup',temp:m.temp||(cold?'cold':''),note:m.note||'',
+      bad:!del&&m.temp==='hot'&&cold?'order says PICKUP COLD':!del&&m.temp==='cold'&&!cold?'ticket doesn’t say cold':''});
+  });
+  Object.keys(M).filter(k=>k[0]==='x').forEach(k=>rows.push({id:k,extra:true,phone:'',bad:'',...M[k]}));
+  return rows.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||a.name.localeCompare(b.name));
+}
+function xmRowHTML(r,showTime){
+  const t=r.temp,lock=xmMarks===null?'disabled':'';
+  return `<div class="xm-row"><div class="xm-who" onclick="xmOpen('${esc(r.id)}')"><b>${showTime?esc(xm12(r.time))+' ':''}${esc(r.name)}</b>${r.kind==='Pickup'?` <span class="xm-print">${t?t.toUpperCase():'HOT/COLD?'}</span>`:''}${r.note?` <small>(${esc(r.note)})</small>`:''}${r.phone?`<small class="ph">${esc(r.phone)}</small>`:''}${r.bad?`<small class="xm-bad">⚠ ${esc(r.bad)}</small>`:''}</div>${r.kind==='Pickup'?`<div class="xm-t"><button ${lock} class="${t==='hot'?'h':''}" onclick="xmTemp('${esc(r.id)}','hot')">Hot</button><button ${lock} class="${t==='cold'?'c':''}" onclick="xmTemp('${esc(r.id)}','cold')">Cold</button></div>`:''}</div>`;
+}
+function xmHTML(){
+  const rows=xmRows(),pk=rows.filter(r=>r.kind==='Pickup'),dl=rows.filter(r=>r.kind==='Delivery'),dn=rows.filter(r=>r.kind==='Dinner');
+  const n=t=>pk.filter(r=>r.temp===t).length,slots={};
+  pk.forEach(r=>(slots[r.time]=slots[r.time]||[]).push(r));
+  const box=(h,list,st)=>list.length?`<div class="xm-slot"><h3>${h}<small>${list.length}</small></h3>${list.map(r=>xmRowHTML(r,st)).join('')}</div>`:'';
+  let warn='';
+  if(xmOrdersErr)warn+=`<div class="xm-warn">⚠ Couldn’t load the catering orders (${esc(xmOrdersErr)}). ${xmOrders?'Showing the last list.':'Nothing to show yet.'} Trying again every minute.</div>`;
+  if(xmMarksErr==='nokey'||xmMarksErr==='badkey')warn+=`<div class="xm-warn"><b>${xmMarksErr==='nokey'?'This device needs the sync key.':'The sync key on this device was rejected.'}</b> Hot/cold marks, notes and added pickups are NOT showing until it has the right one. It’s the same key the Watch Tower uses.<div class="xm-nokey" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="xm-key" type="text" placeholder="Sync key" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"><button class="xm-btn go" onclick="xmSaveKey()">Connect</button></div><div id="xm-key-msg" style="margin-top:6px"></div></div>`;
+  else if(xmMarksErr)warn+=`<div class="xm-warn">⚠ Couldn’t load the hot/cold marks (${esc(xmMarksErr)}). ${xmMarks?'Showing the last ones.':'They are NOT showing.'} Trying again.</div>`;
+  return `<div class="xm-head"><h2>🎄 Xmas Eve ${xmYear()}</h2><button class="xm-btn" onclick="window.print()">🖨 Print</button><button class="xm-btn go" ${xmMarks===null?'disabled style="opacity:.5"':''} onclick="xmOpen()">＋ Add</button></div>${warn}
+    <div class="xm-counts"><span class="xm-count hot"><b>${n('hot')}</b>Hot</span><span class="xm-count cold"><b>${n('cold')}</b>Cold</span><span class="xm-count ask"><b>${n('')}</b>Hot or cold?</span><span class="xm-count"><b>${pk.length}</b>Pickups</span><span class="xm-count"><b>${dl.length}</b>Deliveries</span></div>
+    ${xmOrders===null&&!xmOrdersErr?'<div class="co-empty">Loading orders…</div>':!rows.length&&!xmOrdersErr?'<div class="co-empty">No Christmas Eve orders yet.</div>':''}
+    <div class="xm-grid">${Object.keys(slots).sort((a,b)=>(a||'99').localeCompare(b||'99')).map(t=>box(xm12(t),slots[t])).join('')}${box('Deliveries',dl,true)}${box('Pick Ups – Dinner',dn,true)}</div>`;
+}
+function xmPaint(){
+  const el=document.getElementById('xm-body');if(!el)return;
+  if(document.activeElement&&document.activeElement.id==='xm-key')return;   // never wipe a key being typed
+  const y=el.scrollTop;el.innerHTML=xmHTML();el.scrollTop=y;
+}
+async function xmSaveKey(){
+  const v=(document.getElementById('xm-key').value||'').trim(),msg=t=>{const m=document.getElementById('xm-key-msg');if(m)m.textContent=t};
+  if(!v)return msg('Paste the key first.');
+  msg('Checking…');
+  try{
+    const r=await fetch(XM_API+xmYear()+'?_='+Date.now(),{cache:'no-store',headers:{'x-sync-token':v}});
+    if(r.status===401)return msg('The server rejected that key. Nothing was saved.');
+    if(!r.ok)return msg('The server answered '+r.status+'. Try again.');
+    xmMarks=(await r.json()).entries||{};localStorage.setItem('ct_kv_key',v);xmMarksErr='';
+    if(document.activeElement)document.activeElement.blur();xmPaint();
+  }catch(e){msg('No connection. Try again.')}
+}
+// Save one entry; the server merges it and answers with the whole sheet, which is what gets drawn.
+async function xmSave(id,entry){
+  xmWriting++;xmSeq++;
+  try{
+    const r=await fetch(XM_API+xmYear(),{method:'POST',headers:{'Content-Type':'application/json','x-sync-token':xmKey()},body:JSON.stringify({id,entry})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error||'the server answered '+r.status);
+    xmMarks=d.entries;xmMarksErr='';return '';
+  }catch(e){return e.message||'no connection'}
+  finally{xmWriting--;xmPaint()}
+}
+async function xmTemp(id,t){
+  const cur=xmRows().find(r=>r.id===id);if(!cur)return;
+  const e={...((xmMarks||{})[id]||{}),temp:((xmMarks||{})[id]||{}).temp===t?'':t};
+  const err=await xmSave(id,e);if(err)alert('Not saved: '+err);
+}
+let xmEditing=null;
+function xmOpen(id){
+  if(xmMarks===null)return;
+  const r=id?xmRows().find(x=>x.id===id):{extra:true,name:'',time:'',kind:'Pickup',temp:'',note:''};if(!r)return;
+  xmEditing=id||null;
+  const opts=[];for(let m=9*60;m<=21*60;m+=5){const t=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');opts.push(`<option value="${t}" ${t===r.time?'selected':''}>${xm12(t)} ${m<720?'AM':'PM'}</option>`)}
+  const sel=(i,list,v)=>`<select id="${i}">${list.map(([a,b])=>`<option value="${a}" ${a===v?'selected':''}>${b}</option>`).join('')}</select>`;
+  document.getElementById('xm-form').innerHTML=`<div class="xm-card"><h3 style="font-size:18px">${id?esc(r.name):'Add a pickup'}</h3>${r.extra?`
+    <label>Name</label><input id="xf-name" value="${esc(r.name)}" autocomplete="off">
+    <label>Time</label><select id="xf-time"><option value="">Select a time</option>${opts.join('')}</select>
+    <label>Type</label>${sel('xf-kind',[['Pickup','Catering pickup'],['Delivery','Delivery'],['Dinner','Pick up – dinner']],r.kind)}
+    <label>Hot or cold</label>${sel('xf-temp',[['','Not sure yet'],['hot','Hot'],['cold','Cold']],r.temp)}`:`<div style="font-size:14px;color:var(--text-dim);margin-top:6px">${esc(xm12(r.time))} · ${esc(r.kind)}${r.phone?` · <a style="color:var(--accent)" href="tel:${esc(r.phone.replace(/[^\d+]/g,''))}">${esc(r.phone)}</a>`:''}<br>Name and time come from the catering order. Change them there.</div>`}
+    <label>Note</label><input id="xf-note" value="${esc(r.note)}" maxlength="120" placeholder="called to change, ezCater…" autocomplete="off">
+    <div class="xm-err" id="xf-err"></div>
+    <div class="xm-acts">${id&&r.extra?'<button class="xm-btn" style="margin-right:auto;color:#f87171" onclick="xmRemove()">Remove</button>':''}<button class="xm-btn" onclick="xmClose()">Cancel</button><button class="xm-btn go" id="xf-save" onclick="xmSubmit()">Save</button></div></div>`;
+  document.getElementById('xm-form').classList.add('open');
+}
+function xmClose(){const f=document.getElementById('xm-form');f.classList.remove('open');f.innerHTML='';xmEditing=null}
+async function xmSubmit(){
+  const v=i=>(document.getElementById(i)||{}).value||'',err=t=>{document.getElementById('xf-err').textContent=t};
+  const extra=!!document.getElementById('xf-name');
+  const id=xmEditing||'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  let e;
+  if(extra){
+    if(!v('xf-name').trim())return err('Enter a name.');
+    if(!v('xf-time'))return err('Pick a time.');
+    e={name:v('xf-name').trim(),time:v('xf-time'),kind:v('xf-kind'),temp:v('xf-temp'),note:v('xf-note').trim()};
+  }else e={...((xmMarks||{})[id]||{}),note:v('xf-note').trim()};
+  const b=document.getElementById('xf-save');b.disabled=true;b.textContent='Saving…';
+  const bad=await xmSave(id,e);
+  if(bad){b.disabled=false;b.textContent='Save';return err('Not saved: '+bad)}
+  xmClose();
+}
+async function xmRemove(){
+  if(!confirm('Remove this one from the sheet?'))return;
+  const bad=await xmSave(xmEditing,null);
+  if(bad){document.getElementById('xf-err').textContent='Not removed: '+bad;return}
+  xmClose();
+}
 
 // ── ONLINE TAB: Otter command bridge ───────────────────────────────
 // Queue actions to the reader userscript on the always-on Mac's Otter tab; it runs them there
@@ -1485,6 +1686,7 @@ function renderAll(){renderTabs();renderViewport()}
 function switchTab(id){
   activeTab=id;cfg.activeTab=id;saveCfg();renderAll();
   if(id===DASH){loadCateringOrders();loadLiveOrders();}
+  if(id===XMAS)xmLoad();
   // If we don't have a valid access token but the backend has our refresh token, refresh silently.
   // This prevents the "Sign in with Google" prompt from ever appearing on tab switch.
   if(!gmailValid()&&gmailConnected!==false&&(id===3||id===DASH)){gmailSilentRefresh();}
@@ -1658,6 +1860,9 @@ window.addEventListener('load',()=>{setTimeout(()=>{
   if(activeTab===3&&gmailValid()&&gmailTab.emails===null)loadGmailTab();
   if(activeTab===DASH){loadCateringOrders();loadLiveOrders();}
 },800)});
+if(activeTab===XMAS)xmLoad();
+setInterval(()=>{if(activeTab===XMAS&&!document.hidden)xmLoadMarks()},15000);
+setInterval(()=>{if(activeTab===XMAS&&!document.hidden)xmLoadOrders()},60000);
 // Keep catering orders fresh while the dashboard is open
 setInterval(()=>{if(activeTab===DASH)loadCateringOrders()},60000);
 // Keep live online orders fresh (faster cadence) while the dashboard is open

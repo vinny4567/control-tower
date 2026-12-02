@@ -249,32 +249,36 @@
     .btn-secondary{padding:7px 18px;background:transparent;border:1px solid var(--border);border-radius:7px;color:var(--text-dim);font-size:13px;font-weight:600;cursor:pointer}
     .btn-secondary:hover{border-color:var(--text-dim)}
     /* ── XMAS EVE SHEET ── */
-    .xm{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 40px}
-    .xm-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-    .xm-head h2{font-size:22px;font-weight:800;margin-right:auto}
+    .xm{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 12px;display:flex;flex-direction:column}
+    .xm>*{flex-shrink:0}
+    .xm-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+    .xm-head h2{font-size:20px;font-weight:800}
     .xm-btn{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
     .xm-btn.go{background:var(--accent);border-color:var(--accent);color:#fff}
-    .xm-counts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-    .xm-count{padding:7px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:14px;font-weight:700}
-    .xm-count b{font-size:18px;margin-right:4px}
+    .xm-counts{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+    .xm-count{padding:5px 10px;border-radius:9px;border:1px solid var(--border);background:var(--surface);font-size:13px;font-weight:700;white-space:nowrap}
+    .xm-count b{font-size:16px;margin-right:4px}
     .xm-count.hot b{color:#ef4444}.xm-count.cold b{color:#3b82f6}.xm-count.ask b{color:#f59e0b}
     .xm-warn{border:2px solid #f59e0b;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.45;background:var(--surface)}
     .xm-warn input{font-size:16px;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);min-width:0;flex:1 1 180px}
-    .xm-grid{columns:300px;column-gap:14px}
-    .xm-slot{break-inside:avoid;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}
-    .xm-slot h3{display:flex;justify-content:space-between;align-items:baseline;background:var(--surface2);padding:8px 12px;font-size:17px;font-weight:800}
-    .xm-slot h3 small{font-size:12px;font-weight:600;color:var(--text-dim)}
-    .xm-row{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;border-top:1px solid var(--border)}
+    /* One column per time, swiped sideways. 14 rows share the height, so a full slot shows without scrolling. */
+    .xm-grid{flex:1 0 488px;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-bottom:6px}
+    .xm-slot{height:100%;flex:0 0 min(340px,88vw);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+    .xm-slot h3{display:flex;justify-content:space-between;align-items:baseline;background:var(--surface2);padding:5px 12px;font-size:17px;font-weight:800}
+    .xm-slot h3 small{font-size:13px;font-weight:700;color:var(--text-dim)}.xm-slot h3 small.over{color:#f59e0b}
+    .xm-list{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}.xm-list>*{flex-shrink:0}
+    .xm-row{flex:1 0 calc(100% / 14);min-height:32px;display:flex;align-items:center;gap:8px;padding:1px 6px 1px 12px;border-top:1px solid var(--border)}
     .xm-who{flex:1;min-width:0;cursor:pointer}
-    .xm-who b{display:block;font-size:15px;overflow-wrap:anywhere}
-    .xm-who small{display:block;font-size:12px;color:var(--text-dim);overflow-wrap:anywhere}
+    .xm-who b,.xm-sub{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .xm-who b{font-size:14px;line-height:17px}.xm-sub{line-height:13px}
+    .xm-who small{font-size:11px;color:var(--text-dim)}.xm-who small.xm-bad{display:block;line-height:14px}
     .xm-who .xm-bad{color:#f59e0b;font-weight:700}
     .xm-t{display:flex;flex-shrink:0;border:1px solid var(--border);border-radius:9px;overflow:hidden}
-    .xm-t button{width:50px;height:40px;border:none;background:var(--bg);color:var(--text-dim);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+    .xm-t button{width:46px;height:28px;border:none;background:var(--bg);color:var(--text-dim);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
     .xm-t button+button{border-left:1px solid var(--border)}
     .xm-t .h{background:#dc2626;color:#fff}.xm-t .c{background:#2563eb;color:#fff}
     .xm-print{display:none}
-    .xm-fix{display:flex;gap:8px;padding:0 10px 10px 12px}.xm-fix .xm-btn{flex:1;padding:0 8px;font-size:13px}
+    .xm-fix{display:flex;gap:8px;padding:2px 6px 6px 12px}.xm-fix .xm-btn{flex:1;min-height:36px;padding:0 8px;font-size:13px}
     #xm-form{display:none;position:fixed;inset:0;z-index:210;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px}
     #xm-form.open{display:flex}
     .xm-card{width:min(420px,100%);max-height:100%;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px}
@@ -287,13 +291,15 @@
       body.xmas-on,html:has(body.xmas-on){height:auto!important;overflow:visible!important;background:#fff!important;color:#000!important}
       body.xmas-on>*:not(#viewport){display:none!important}
       body.xmas-on #viewport{position:static!important;overflow:visible!important;background:#fff!important}
-      body.xmas-on .xm{height:auto;overflow:visible;padding:0;color:#000}
+      body.xmas-on .xm{display:block;height:auto;overflow:visible;padding:0;color:#000}
+      body.xmas-on .xm-blank,body.xmas-on .xm-none{display:none!important}
       body.xmas-on .xm-head .xm-btn,body.xmas-on .xm-t,body.xmas-on .xm-who small.ph,body.xmas-on .xm-nokey,body.xmas-on .xm-fix{display:none!important}
-      body.xmas-on .xm-grid{columns:5;column-gap:8px}
+      body.xmas-on .xm-grid{display:block;overflow:visible;padding:0;columns:5;column-gap:8px}
       body.xmas-on .xm-slot,body.xmas-on .xm-slot h3,body.xmas-on .xm-count,body.xmas-on .xm-warn{background:#fff;color:#000;border-color:#999}
-      body.xmas-on .xm-slot{border-radius:0;margin-bottom:8px}
+      body.xmas-on .xm-list{display:block;overflow:visible}body.xmas-on .xm-slot{display:block;height:auto;break-inside:avoid;border-radius:0;margin-bottom:8px}
+      body.xmas-on .xm-sub{display:inline;white-space:normal;line-height:inherit}body.xmas-on .xm-who b{white-space:normal;line-height:inherit}
       body.xmas-on .xm-slot h3{background:#ccc;padding:2px 6px;font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-      body.xmas-on .xm-row{padding:1px 6px;border-color:#ddd}
+      body.xmas-on .xm-row{min-height:0;padding:1px 6px;border-color:#ddd}
       body.xmas-on .xm-who{font-size:11px;line-height:1.2}
       body.xmas-on .xm-head{margin-bottom:4px}body.xmas-on .xm-counts{margin-bottom:6px}body.xmas-on .xm-count{padding:1px 8px;font-size:12px}body.xmas-on .xm-count b{font-size:13px}
       body.xmas-on .xm-who b{font-size:11px;font-weight:500;display:inline}body.xmas-on .xm-who small{display:inline;font-size:10px;color:#000}
@@ -321,6 +327,9 @@
     .pm-btn span:first-child{font-size:24px;line-height:1}
     .pm-btn.active{border-color:var(--accent);color:var(--accent)}
     body.phone .dashboard{padding:12px 12px 24px}
+    body.phone .xm{padding:8px 10px 6px}body.phone .xm-head{margin-bottom:8px}body.phone .xm-head h2{display:none}
+    body.phone .xm-counts{flex:1 1 100%;order:-1;justify-content:space-between;gap:4px}body.phone .xm-count{padding:3px 6px;font-size:11px}body.phone .xm-count b{font-size:13px;margin-right:3px}
+    body.phone .xm-head .xm-btn{flex:1;min-height:36px}
     body.phone .dash-grid{grid-template-columns:1fr}
     body.phone .dash-main{flex-direction:column-reverse}
     body.phone .dash-busy{flex-direction:row!important;width:auto!important}
@@ -1253,6 +1262,7 @@ function renderViewport(){document.body.classList.toggle('xmas-on',activeTab===X
 // Tapping Hot/Cold on a catering pickup ALSO changes that order, so its ticket says PICKUP COLD or stops
 // saying it. It never prints by itself: if the ticket was already on paper the row says so (`paper` =
 // what the paper says, kept by the server) and offers "Print new ticket" or "Already fixed".
+const XM_FIT=14;   // orders a time slot holds
 const XM_API='https://order.angeliscatering.com/api/xmas/';
 const xmYear=()=>new Date().getFullYear();
 const xmKey=()=>{try{return localStorage.getItem('ct_kv_key')||''}catch(e){return ''}};
@@ -1308,26 +1318,31 @@ function xmRows(){
 }
 function xmRowHTML(r,showTime){
   const t=r.temp,lock=xmMarks===null?'disabled':'';
-  return `<div class="xm-row"><div class="xm-who" onclick="xmOpen('${esc(r.id)}')"><b>${showTime?esc(xm12(r.time))+' ':''}${esc(r.name)}</b>${r.kind==='Pickup'?` <span class="xm-print">${t?t.toUpperCase():'HOT/COLD?'}</span>`:''}${r.note?` <small>(${esc(r.note)})</small>`:''}${r.phone?`<small class="ph">${esc(r.phone)}</small>`:''}${r.bad?`<small class="xm-bad">⚠ ${esc(r.bad)}</small>`:''}${r.old?`<small class="xm-bad">⚠ The printed ticket ${r.old==='cold'?'still says COLD':'doesn’t say cold'}</small>`:''}</div>${r.kind==='Pickup'?`<div class="xm-t"><button ${lock} class="${t==='hot'?'h':''}" onclick="xmTemp('${esc(r.id)}','hot')">Hot</button><button ${lock} class="${t==='cold'?'c':''}" onclick="xmTemp('${esc(r.id)}','cold')">Cold</button></div>`:''}</div>${r.old?`<div class="xm-fix"><button class="xm-btn go" ${lock||(xmBusy[r.id]?'disabled':'')} onclick="xmTicket('${esc(r.id)}')">${xmBusy[r.id]?'Working…':'Print new ticket'}</button><button class="xm-btn" ${lock||(xmBusy[r.id]?'disabled':'')} onclick="xmTicket('${esc(r.id)}',true)">Already fixed</button></div>`:''}`;
+  return `<div class="xm-row"><div class="xm-who" onclick="xmOpen('${esc(r.id)}')"><b>${showTime?esc(xm12(r.time))+' ':''}${esc(r.name)}</b>${r.kind==='Pickup'?` <span class="xm-print">${t?t.toUpperCase():'HOT/COLD?'}</span>`:''}${r.note||r.phone?` <span class="xm-sub">${r.note?`<small>(${esc(r.note)}) </small>`:''}${r.phone?`<small class="ph">${esc(r.phone)}</small>`:''}</span>`:''}${r.bad?`<small class="xm-bad">⚠ ${esc(r.bad)}</small>`:''}${r.old?`<small class="xm-bad">⚠ The printed ticket ${r.old==='cold'?'still says COLD':'doesn’t say cold'}</small>`:''}</div>${r.kind==='Pickup'?`<div class="xm-t"><button ${lock} class="${t==='hot'?'h':''}" onclick="xmTemp('${esc(r.id)}','hot')">Hot</button><button ${lock} class="${t==='cold'?'c':''}" onclick="xmTemp('${esc(r.id)}','cold')">Cold</button></div>`:''}</div>${r.old?`<div class="xm-fix"><button class="xm-btn go" ${lock||(xmBusy[r.id]?'disabled':'')} onclick="xmTicket('${esc(r.id)}')">${xmBusy[r.id]?'Working…':'Print new ticket'}</button><button class="xm-btn" ${lock||(xmBusy[r.id]?'disabled':'')} onclick="xmTicket('${esc(r.id)}',true)">Already fixed</button></div>`:''}`;
 }
 function xmHTML(){
   const rows=xmRows(),pk=rows.filter(r=>r.kind==='Pickup'),dl=rows.filter(r=>r.kind==='Delivery'),dn=rows.filter(r=>r.kind==='Dinner');
   const n=t=>pk.filter(r=>r.temp===t).length,slots={};
+  // Every half hour of the Christmas Eve pickup window (9:30–3:00, same as the online form), used or not, plus any other time an
+  // order has. Only once the orders are in: empty slots before that would read as "no orders".
+  if(xmOrders)for(let m=570;m<=900;m+=30)slots[String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')]=[];
   pk.forEach(r=>(slots[r.time]=slots[r.time]||[]).push(r));
-  const box=(h,list,st)=>list.length?`<div class="xm-slot"><h3>${h}<small>${list.length}</small></h3>${list.map(r=>xmRowHTML(r,st)).join('')}</div>`:'';
+  const box=(h,list,st)=>`<div class="xm-slot${list.length?'':' xm-none'}"><h3>${h}<small class="${!st&&list.length>XM_FIT?'over':''}">${list.length}${st?'':' / '+XM_FIT}</small></h3><div class="xm-list">${list.map(r=>xmRowHTML(r,st)).join('')}${'<div class="xm-row xm-blank"></div>'.repeat(Math.max(0,XM_FIT-list.length))}</div></div>`;
   let warn='';
   if(xmOrdersErr)warn+=`<div class="xm-warn">⚠ Couldn’t load the catering orders (${esc(xmOrdersErr)}). ${xmOrders?'Showing the last list.':'Nothing to show yet.'} Trying again every minute.</div>`;
   if(xmMarksErr==='nokey'||xmMarksErr==='badkey')warn+=`<div class="xm-warn"><b>${xmMarksErr==='nokey'?'This device needs the sync key.':'The sync key on this device was rejected.'}</b> Hot/cold marks, notes and added pickups are NOT showing until it has the right one. It’s the same key the Watch Tower uses.<div class="xm-nokey" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="xm-key" type="text" placeholder="Sync key" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"><button class="xm-btn go" onclick="xmSaveKey()">Connect</button></div><div id="xm-key-msg" style="margin-top:6px"></div></div>`;
   else if(xmMarksErr)warn+=`<div class="xm-warn">⚠ Couldn’t load the hot/cold marks (${esc(xmMarksErr)}). ${xmMarks?'Showing the last ones.':'They are NOT showing.'} Trying again.</div>`;
-  return `<div class="xm-head"><h2>🎄 Xmas Eve ${xmYear()}</h2><button class="xm-btn" onclick="window.print()">🖨 Print</button><button class="xm-btn go" ${xmMarks===null?'disabled style="opacity:.5"':''} onclick="xmOpen()">＋ Add</button></div>${warn}
-    <div class="xm-counts"><span class="xm-count hot"><b>${n('hot')}</b>Hot</span><span class="xm-count cold"><b>${n('cold')}</b>Cold</span><span class="xm-count ask"><b>${n('')}</b>Hot or cold?</span><span class="xm-count"><b>${pk.length}</b>Pickups</span><span class="xm-count"><b>${dl.length}</b>Deliveries</span></div>
+  return `<div class="xm-head"><h2>🎄 Xmas Eve ${xmYear()}</h2><div class="xm-counts"><span class="xm-count hot"><b>${n('hot')}</b>Hot</span><span class="xm-count cold"><b>${n('cold')}</b>Cold</span><span class="xm-count ask"><b>${n('')}</b>Hot or cold?</span><span class="xm-count"><b>${pk.length}</b>Pickups</span><span class="xm-count"><b>${dl.length}</b>Deliveries</span></div><button class="xm-btn" onclick="window.print()">🖨 Print</button><button class="xm-btn go" ${xmMarks===null?'disabled style="opacity:.5"':''} onclick="xmOpen()">＋ Add</button></div>${warn}
     ${xmOrders===null&&!xmOrdersErr?'<div class="co-empty">Loading orders…</div>':!rows.length&&!xmOrdersErr?'<div class="co-empty">No Christmas Eve orders yet.</div>':''}
-    <div class="xm-grid">${Object.keys(slots).sort((a,b)=>(a||'99').localeCompare(b||'99')).map(t=>box(xm12(t),slots[t])).join('')}${box('Deliveries',dl,true)}${box('Pick Ups – Dinner',dn,true)}</div>`;
+    <div class="xm-grid">${Object.keys(slots).sort((a,b)=>(a||'99').localeCompare(b||'99')).map(t=>box(xm12(t),slots[t])).join('')}${dl.length?box('Deliveries',dl,true):''}${dn.length?box('Pick Ups – Dinner',dn,true):''}</div>`;
 }
 function xmPaint(){
   const el=document.getElementById('xm-body');if(!el)return;
   if(document.activeElement&&document.activeElement.id==='xm-key')return;   // never wipe a key being typed
-  const y=el.scrollTop;el.innerHTML=xmHTML();el.scrollTop=y;
+  // Nothing new → leave it alone: redrawing on every check would stop a swipe halfway.
+  const h=xmHTML();if(el._xm===h)return;el._xm=h;
+  const y=el.scrollTop,g=el.querySelector('.xm-grid'),x=g?g.scrollLeft:0;el.innerHTML=h;el.scrollTop=y;
+  if(x)el.querySelector('.xm-grid').scrollLeft=x;
 }
 async function xmSaveKey(){
   const v=(document.getElementById('xm-key').value||'').trim(),msg=t=>{const m=document.getElementById('xm-key-msg');if(m)m.textContent=t};

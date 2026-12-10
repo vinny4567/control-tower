@@ -44,6 +44,8 @@
     .tab-actions .pbtn{width:44px;height:44px;font-size:20px;border-radius:8px}
     #viewport{position:fixed;top:calc(var(--header-h) + env(safe-area-inset-top) + 56px);left:0;right:0;bottom:env(safe-area-inset-bottom,0);background:var(--bg);overflow:hidden}
     #viewport iframe{width:100%;height:100%;border:none;display:block}
+    #vp-live,#viewport .vp-keep{width:100%;height:100%}
+    body.xmas-on #vp-live{height:auto}
     #viewport .launcher,#viewport .empty-state{width:100%;height:100%}
     /* DASHBOARD */
     .dashboard{width:100%;height:100%;overflow-y:auto;padding:20px;padding-bottom:48px}
@@ -1269,7 +1271,34 @@ function renderPhoneBar(unread){
 function togglePhoneMore(open){document.getElementById('phone-more').classList.toggle('open',open)}
 function applyPhone(on){document.body.classList.toggle('phone',on);document.getElementById('phone-sw').setAttribute('aria-checked',on?'true':'false');if(!on)togglePhoneMore(false)}
 function togglePhone(){const on=!document.body.classList.contains('phone');try{localStorage.setItem('angeli_tower_phone',on?'1':'0')}catch(e){}applyPhone(on)}
-function renderViewport(){document.body.classList.toggle('xmas-on',activeTab===XMAS);if(activeTab===XMAS){document.getElementById('viewport').innerHTML='<div class="xm" id="xm-body"></div>';xmPaint();return}if(activeTab===ONLINE){document.getElementById('viewport').innerHTML=onlineHTML();renderChat();if(ordersKey())loadCmdConsole();return}if(activeTab===DASH){document.getElementById('viewport').innerHTML=dashboardHTML();return}const p=cfg.panels.find(x=>x.id===activeTab);if(!p){document.getElementById('viewport').innerHTML='';return}document.getElementById('viewport').innerHTML=bodyHTML(p);if(activeTab===3)restoreGmailListScroll()}
+// Tabs that show another page (Tipout, Catering, Schedule, Map, Private Party) are KEPT ALIVE: each
+// one's frame is built once and only hidden while another tab is up. Vinny 12/09: "when im in tipout
+// and go over to catering, the entered employees and numbers on the calculator dont save". Every
+// switch used to wipe the viewport and rebuild the frame, so the page inside reloaded from scratch
+// and lost whatever was typed and not yet saved. A frame is rebuilt only if its address changes.
+function vpLive(){const vp=document.getElementById('viewport');let live=document.getElementById('vp-live');if(!live){live=document.createElement('div');live.id='vp-live';vp.insertBefore(live,vp.firstChild)}return live}
+function renderViewport(){
+  document.body.classList.toggle('xmas-on',activeTab===XMAS);
+  const vp=document.getElementById('viewport'),live=vpLive();
+  vp.querySelectorAll('.vp-keep').forEach(k=>{k.style.display='none'});
+  live.style.display='';
+  if(activeTab===XMAS){live.innerHTML='<div class="xm" id="xm-body"></div>';xmPaint();return}
+  if(activeTab===ONLINE){live.innerHTML=onlineHTML();renderChat();if(ordersKey())loadCmdConsole();return}
+  if(activeTab===DASH){live.innerHTML=dashboardHTML();return}
+  const p=cfg.panels.find(x=>x.id===activeTab);
+  if(!p){live.innerHTML='';return}
+  const html=bodyHTML(p);
+  if(/^<iframe /.test(html)){
+    let k=[...vp.querySelectorAll('.vp-keep')].find(x=>x.dataset.panel===String(p.id));
+    if(k&&k.dataset.html!==html){k.remove();k=null}   // its address changed (Settings) → build it fresh
+    if(!k){k=document.createElement('div');k.className='vp-keep';k.dataset.panel=String(p.id);k.dataset.html=html;k.innerHTML=html;vp.appendChild(k)}
+    live.innerHTML='';live.style.display='none';k.style.display='';
+    return;
+  }
+  live.innerHTML=html;
+  if(activeTab===3)restoreGmailListScroll();
+}
+function activeFrame(){const k=[...document.querySelectorAll('#viewport .vp-keep')].find(x=>x.dataset.panel===String(activeTab));return k?k.querySelector('iframe'):null}
 
 // ── XMAS EVE: pickup time sheet ───────────────────────────────────
 // Fills itself from the catering orders for Dec 24. Hot/cold marks, notes and hand-added pickups live
@@ -1756,7 +1785,7 @@ function switchTab(id){
     gmailPoll();
   }
 }
-function reloadActive(){const f=document.querySelector('#viewport iframe');if(f)f.src=f.src}
+function reloadActive(){const f=activeFrame();if(f)f.src=f.src}
 function popoutActive(){doOpen(activeTab)}
 
 // ── TIME CALCULATOR ────────────────────────────────────────────────

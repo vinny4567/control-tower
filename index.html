@@ -1704,7 +1704,10 @@ let liveOrdersAt=null;
 // spin-down) resets it to [] with updatedAt=null until the reader re-pushes ~15s later. We ride through that
 // gap by holding this snapshot, so the card never blanks out on a backend blip.
 let ordersSnapshot=(()=>{try{return JSON.parse(localStorage.getItem('ct_orders_snapshot')||'null')}catch(e){return null}})();
-function ordersKey(){return localStorage.getItem('ct_orders_key')||''}
+// A saved key that can't go in a header (outside printable ASCII, such as an iPhone "…") reads as NO key, so it is never
+// sent; Online Orders then says the saved key can't be sent (Jarvis 12/23, the same as the Watch Tower).
+function ordersKey(){return ctAsciiKey(localStorage.getItem('ct_orders_key'))}
+function ordersKeyRefused(){const raw=localStorage.getItem('ct_orders_key')||'';return !!raw&&!ctAsciiKey(raw)}
 function setOrdersKey(){const k=prompt('Paste the Orders access key (same value as ORDERS_TOKEN in Render):');if(k&&k.trim()){localStorage.setItem('ct_orders_key',k.trim());liveOrders=null;loadLiveOrders();}}
 function saveOrdersSnapshot(orders){ordersSnapshot={orders,savedAt:Date.now()};try{localStorage.setItem('ct_orders_snapshot',JSON.stringify(ordersSnapshot))}catch(e){}}
 function snapshotFresh(){return ordersSnapshot&&Array.isArray(ordersSnapshot.orders)&&ordersSnapshot.orders.length&&(Date.now()-ordersSnapshot.savedAt)<ORDERS_HOLD_MS;}
@@ -1732,7 +1735,7 @@ async function loadLiveOrders(){
   }
 }
 function liveOrdersHTML(){
-  if(liveOrders==='nokey')return '<div class="co-empty">Not connected — <a href="#" onclick="setOrdersKey();return false" style="color:var(--accent);font-weight:700">connect the orders feed</a></div>';
+  if(liveOrders==='nokey')return ordersKeyRefused()?'<div class="co-empty">The orders key saved on this device has a character that can’t be sent (like an iPhone “…” or an accented letter), so it was not sent — <a href="#" onclick="setOrdersKey();return false" style="color:var(--accent);font-weight:700">re-enter key</a>, typed plainly</div>':'<div class="co-empty">Not connected — <a href="#" onclick="setOrdersKey();return false" style="color:var(--accent);font-weight:700">connect the orders feed</a></div>';
   if(liveOrders==='badkey')return '<div class="co-empty">Access key rejected — <a href="#" onclick="setOrdersKey();return false" style="color:var(--accent);font-weight:700">re-enter key</a></div>';
   if(liveOrders===null)return '<div class="co-empty">Loading orders…</div>';
   if(liveOrders.length===0)return '<div class="co-empty">No active orders right now.</div>';

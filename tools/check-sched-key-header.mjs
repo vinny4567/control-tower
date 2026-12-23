@@ -28,7 +28,7 @@ const page = (stored) => {
   return { localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } },
     console: { warn: (...a) => logged.push(a.map(String).join(' ')), error() {} }, document, logged, body, els, store };
 };
-const AK = line('function ctAsciiKey(k){'), SF = brace('async function schedFetch(url,opts){'), SW = brace('function schedKeyWarn(path){');
+const AK = line('function ctAsciiKey(k){'), SF = brace('async function schedFetch(url,opts){'), SW = brace('function schedKeyWarn(');
 const make = (pg, f) => new Function('localStorage', 'fetch', 'console', 'document', 'Headers', 'URL', AK + '\n' + SF + '\n' + SW + '\nreturn schedFetch;')(pg.localStorage, f, pg.console, pg.document, Headers, URL);
 
 console.log('A. schedFetch: the Schedule key in x-api-key, never in the address');
@@ -44,13 +44,16 @@ if (AK && SF && SW) {
   { const pg = page({ ct_sched_key: KEY }), R = recorder({ status: 401 }, { status: 200 }); await run(() => make(pg, R.f)(U));
     ok('the old-way fallback of a read with no options is no-store too', R.rec.length === 2 && R.rec[1].o.cache === 'no-store', R.rec.map((x) => x.o.cache)); }
   { const pg = page({}), R = recorder({ status: 401 }); const r = await run(() => make(pg, R.f)(U));
-    ok('no key saved: nothing goes as a key and nothing is asked twice', !r.err && r.v.status === 401 && R.rec.length === 1 && hdr(R.rec[0].o, 'x-api-key') === null, { n: R.rec.length }); }
+    ok('no key saved: nothing goes as a key and nothing is asked twice, and no red line', !r.err && r.v.status === 401 && R.rec.length === 1 && hdr(R.rec[0].o, 'x-api-key') === null && !pg.els['sched-key-warn'], { n: R.rec.length, line: !!pg.els['sched-key-warn'] }); }
   for (const [label, v] of [['iOS "…"', 'ctsched-Ab3…'], ['a space inside', 'ctsched-Ab 3'], ['a newline', 'ctsched-Ab3\n'], ['a Latin-1 letter', 'ctsched-Ab3\u00e9']]) {
     const pg = page({ ct_sched_key: v }), R = recorder({ status: 401 }); const r = await run(() => make(pg, R.f)(U));
     ok('a saved key with ' + label + ' goes as NO key: no TypeError, one ask, the 401 back', !r.err && r.v.status === 401 && R.rec.length === 1 && hdr(R.rec[0].o, 'x-api-key') === null, { err: r.err, n: R.rec.length });
+    const el = pg.els['sched-key-warn'];
+    ok('⭐ …and, not silently, a red line says the key saved on this device has a character the new way can\'t send (never the key itself)', !!el && /has a character the new way can't send/.test(el.textContent) && el.textContent.includes('/api/gmail/token') &&
+      /Please tell Vinny\.$/.test(el.textContent) && !el.textContent.includes(v) && pg.logged.length === 1 && !pg.logged.join(' ').includes(v), { line: el && el.textContent, logged: pg.logged });
   }
   { const pg = page({ ct_sched_key: KEY }); pg.localStorage.getItem = () => { throw new Error('blocked'); }; const R = recorder({ status: 401 }); const r = await run(() => make(pg, R.f)(U));
-    ok('storage that throws (a private window) reads as no key, not a crash', !r.err && R.rec.length === 1 && hdr(R.rec[0].o, 'x-api-key') === null, r.err); }
+    ok('storage that throws (a private window) reads as no key, not a crash, and no red line', !r.err && R.rec.length === 1 && hdr(R.rec[0].o, 'x-api-key') === null && !pg.els['sched-key-warn'], r.err || !!pg.els['sched-key-warn']); }
   for (const [label, u] of [['another host', 'https://evil.test/api/gmail/token'], ['a look-alike host', SCHED + '.evil.test/api/gmail/token'], ['plain http', 'http://restaurant-scheduler-hh5e.onrender.com/api/gmail/token'],
     ['a path only', '/api/gmail/token'], ['an empty address', ''], ['an address that still carries key=', SCHED + '/api/gmail/token?key=abc&_=1']]) {
     const pg = page({ ct_sched_key: KEY }), R = recorder(); const r = await run(() => make(pg, R.f)(u));

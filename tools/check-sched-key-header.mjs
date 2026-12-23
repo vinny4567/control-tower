@@ -37,6 +37,12 @@ if (AK && SF && SW) {
   const U = SCHED + '/api/gmail/token?_=1798050000000';
   { const pg = page({ ct_sched_key: KEY }), R = recorder(); const r = await run(() => make(pg, R.f)(U, { cache: 'no-store' }));
     ok('a read goes to exactly the address it was given, once, with the key as x-api-key and its own options kept', !r.err && R.rec.length === 1 && R.rec[0].u === U && hdr(R.rec[0].o, 'x-api-key') === KEY && R.rec[0].o.cache === 'no-store' && !pg.els['sched-key-warn'], { err: r.err, sent: R.rec.map((x) => x.u) }); }
+  { const pg = page({ ct_sched_key: KEY }), R = recorder(); await run(() => make(pg, R.f)(U));
+    ok('⭐ a read with no options of its own is asked no-store: no answer the browser kept for one key can answer for another', R.rec.length === 1 && R.rec[0].o.cache === 'no-store' && hdr(R.rec[0].o, 'x-api-key') === KEY, R.rec[0] && R.rec[0].o.cache); }
+  { const pg = page({ ct_sched_key: KEY }), R = recorder(); await run(() => make(pg, R.f)(U, { cache: 'reload' }));
+    ok('a caller\'s own cache choice wins over the no-store default', R.rec.length === 1 && R.rec[0].o.cache === 'reload', R.rec[0] && R.rec[0].o.cache); }
+  { const pg = page({ ct_sched_key: KEY }), R = recorder({ status: 401 }, { status: 200 }); await run(() => make(pg, R.f)(U));
+    ok('the old-way fallback of a read with no options is no-store too', R.rec.length === 2 && R.rec[1].o.cache === 'no-store', R.rec.map((x) => x.o.cache)); }
   { const pg = page({}), R = recorder({ status: 401 }); const r = await run(() => make(pg, R.f)(U));
     ok('no key saved: nothing goes as a key and nothing is asked twice', !r.err && r.v.status === 401 && R.rec.length === 1 && hdr(R.rec[0].o, 'x-api-key') === null, { n: R.rec.length }); }
   for (const [label, v] of [['iOS "…"', 'ctsched-Ab3…'], ['a space inside', 'ctsched-Ab 3'], ['a newline', 'ctsched-Ab3\n'], ['a Latin-1 letter', 'ctsched-Ab3\u00e9']]) {

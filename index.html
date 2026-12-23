@@ -506,6 +506,42 @@ const GMAIL_AUTH_ENDPOINT='https://restaurant-scheduler-hh5e.onrender.com/api/gm
 // Tower is keyed for this page too. Read at CALL time, not load time, so a key entered next door
 // takes effect without a reload.
 const GMAIL_BACKEND_KEY=()=>{try{return localStorage.getItem('ct_sched_key')||''}catch(e){return ''}};
+// ⛔ H7 step 1 (Jarvis 12/23): the Schedule key goes to the scheduler as x-api-key, never in the address (an address
+// is kept in browser history and in the server's request logs). The same code is in the Watch Tower (control-tower-2).
+// Transport only: the same key, and the scheduler takes both forms until the drain step. A key that can't go in a
+// header (outside printable ASCII) goes as NO key, so the server answers 401 and the card says the key was rejected,
+// as the address did, instead of fetch() throwing. Only the scheduler's own address gets the key, and an address that
+// already carries key= is refused.
+// Safety net until the contract step, for reads only: if the header form is refused (401) or can't be sent at all (a
+// TypeError, such as a failed pre-request), ask ONCE more the old way, with the key in the address. If that works, a
+// red line says so, so a broken header can't go unnoticed. This comes out together with ?key= at the contract step.
+function ctAsciiKey(k){return /^[\x21-\x7e]+$/.test(k||'')?k:''}
+async function schedFetch(url,opts){
+  let u=null;try{u=new URL(url)}catch(e){}
+  if(!u||u.origin!=='https://restaurant-scheduler-hh5e.onrender.com'||u.searchParams.has('key'))throw new Error('bad url');
+  let k='';try{k=ctAsciiKey(localStorage.getItem('ct_sched_key'))}catch(e){}
+  const h=new Headers((opts&&opts.headers)||{});if(k)h.set('x-api-key',k);
+  const o={...(opts||{}),headers:h};
+  const isGet=!o.method||String(o.method).toUpperCase()==='GET';
+  let r=null,err=null;
+  try{r=await fetch(url,o)}catch(e){err=e}
+  if(!k||!isGet||(r&&r.status!==401)){if(err)throw err;return r}
+  const old=new URL(url);old.searchParams.set('key',k);
+  const h2=new Headers(h);h2.delete('x-api-key');
+  let r2;
+  try{r2=await fetch(String(old),{...o,headers:h2})}catch(e2){if(err)throw err;return r}
+  if(r2.ok)schedKeyWarn(u.pathname);
+  return r2;
+}
+function schedKeyWarn(path){
+  try{console.warn('[schedFetch] the x-api-key header did not work for '+path+'; the key went in the address instead');}catch(e){}
+  try{let el=document.getElementById('sched-key-warn');
+    if(!el){el=document.createElement('div');el.id='sched-key-warn';el.title='Click to hide';
+      el.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:10000;background:#7f1d1d;color:#fff;border-radius:10px;padding:10px 14px;font:600 13px/1.35 system-ui,-apple-system,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer';
+      el.onclick=()=>el.remove();document.body.appendChild(el)}
+    el.textContent='⚠ Staff app ('+path+'): the new way of sending the Schedule key did not work, so it used the old way. Everything still loaded. Please tell Jarvis.';
+  }catch(e){}
+}
 let gmailToken=null;try{gmailToken=JSON.parse(localStorage.getItem('gmail_token_v4')||'null')}catch(e){}
 let gmailUserEmail=null;
 let gmailEmails=null,gmailLoading=false;
@@ -537,8 +573,8 @@ async function gmailRefreshFromBackend(){
     // still held the old key — Safari will keep replaying that 401 for the SAME key forever, so a
     // correct key looks permanently rejected and no amount of re-entering clears it. The same
     // behaviour bit the party-availability fetch. Belt and braces: no-store AND a unique URL.
-    const r=await fetch(GMAIL_TOKEN_ENDPOINT+'?key='+encodeURIComponent(k)+'&_='+Date.now(),
-                        {cache:'no-store'});
+    // The key rides in the x-api-key header (schedFetch), so this unique address no longer carries it.
+    const r=await schedFetch(GMAIL_TOKEN_ENDPOINT+'?_='+Date.now(),{cache:'no-store'});
     if(r.status===404){gmailConnected=false;gmailErr='The server has no Google sign-in stored (404). Use “Sign in with Google”.';gmailClearToken();return false}
     // A REJECTED KEY USED TO RETURN HERE WITHOUT SETTING gmailConnected, so it stayed null and the
     // card spun on “Restoring your Gmail session…” forever with nothing said. Name the failure.

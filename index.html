@@ -1551,12 +1551,16 @@ async function sendChat(){
   }
   renderChat();
 }
+// ⛔ A KEY NEVER RIDES IN AN ADDRESS (board wt-jarvis-voice-lockdown, 12/23): an address is kept in browser history and in
+// the server's request logs. Every call to our backend (jarvis-voice) sends the Control Tower token as an x-orders-token
+// header. The server still reads ?key= while the callers move, and counts each use in /health (keyInUrl); after a
+// service day at 0 it stops reading it.
 function pushCmd(action,args,target){
   const k=ordersKey();if(!k){alert('Set your Control Tower token on the Dashboard first.');return}
-  let u=CMD_API+'/push?key='+encodeURIComponent(k)+'&action='+encodeURIComponent(action);
+  let u=CMD_API+'/push?action='+encodeURIComponent(action);
   if(args)u+='&args='+encodeURIComponent(JSON.stringify(args));
   if(target)u+='&target='+encodeURIComponent(target);
-  fetch(u).then(r=>r.json()).then(()=>setTimeout(refreshCmdConsole,400)).catch(()=>{});
+  fetch(u,{headers:{'x-orders-token':k}}).then(r=>r.json()).then(()=>setTimeout(refreshCmdConsole,400)).catch(()=>{});
 }
 function set86(state){
   const el=document.getElementById('item86');const item=(el&&el.value||'').trim();
@@ -1570,7 +1574,7 @@ function loadCmdConsole(){
 }
 async function refreshCmdConsole(){
   const k=ordersKey();if(!k)return;
-  try{const r=await fetch(CMD_API+'/list?key='+encodeURIComponent(k));if(!r.ok)return;const d=await r.json();renderCmdConsole(d)}catch(e){}
+  try{const r=await fetch(CMD_API+'/list',{headers:{'x-orders-token':k}});if(!r.ok)return;const d=await r.json();renderCmdConsole(d)}catch(e){}
 }
 function renderCmdConsole(d){
   const st=document.getElementById('exec-status');
@@ -1667,7 +1671,7 @@ function snapshotFresh(){return ordersSnapshot&&Array.isArray(ordersSnapshot.ord
 async function loadLiveOrders(){
   if(!ordersKey()){liveOrders='nokey';const el=document.getElementById('live-orders-list');if(el)el.innerHTML=liveOrdersHTML();return;}
   try{
-    const r=await fetch(ORDERS_API+'?key='+encodeURIComponent(ordersKey()));
+    const r=await fetch(ORDERS_API,{headers:{'x-orders-token':ordersKey()}});   // the token in its header (see pushCmd)
     if(r.status===401){liveOrders='badkey';}
     else if(r.ok){
       const d=await r.json();
@@ -1719,7 +1723,7 @@ function setBusy(level){
   localStorage.setItem('ct_busy',level);
   renderBusy();
   const k=ordersKey();
-  if(k){ fetch(BUSY_API+'?key='+encodeURIComponent(k)+'&level='+encodeURIComponent(level)).catch(()=>{}); }
+  if(k){ fetch(BUSY_API+'?level='+encodeURIComponent(level),{headers:{'x-orders-token':k}}).catch(()=>{}); }
 }
 function dashboardHTML(){
   const cateringPanel=cfg.panels.find(p=>p.id===4);

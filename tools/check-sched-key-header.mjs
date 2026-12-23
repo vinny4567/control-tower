@@ -60,7 +60,7 @@ if (AK && SF && SW) {
     const b = R.rec[1], bu = b ? new URL(b.u) : null, el = pg.els['sched-key-warn'];
     ok('⭐ header refused (401), the old way works: the same address plus key= (same value), no header, the second answer', !r.err && R.rec.length === 2 && r.v.tag === 'second' && !!bu && bu.searchParams.get('key') === KEY &&
       bu.searchParams.get('_') === '1798050000000' && hdr(b.o, 'x-api-key') === null && b.o.cache === 'no-store', { err: r.err, u: b && b.u });
-    ok('⭐ …and a red line says so and to tell Jarvis, never showing the key', !!el && /did not work/.test(el.textContent) && /tell Jarvis/.test(el.textContent) && !el.textContent.includes(KEY) && !pg.logged.join(' ').includes(KEY), el && el.textContent); }
+    ok('⭐ …and a red line says so and to tell Vinny (the hosts see this page; "Jarvis" means nothing to them), never showing the key', !!el && /did not work/.test(el.textContent) && /Please tell Vinny\.$/.test(el.textContent) && !/Jarvis/.test(el.textContent) && !el.textContent.includes(KEY) && !pg.logged.join(' ').includes(KEY), el && el.textContent); }
   { const pg = page({ ct_sched_key: KEY }), R = recorder('throw', { status: 200, tag: 'second' }); const r = await run(() => make(pg, R.f)(U));
     ok('⭐ the header can\'t be sent at all (TypeError), the old way works: two asks, the second answer, the red line', !r.err && R.rec.length === 2 && r.v.tag === 'second' && !!pg.els['sched-key-warn'], { err: r.err, n: R.rec.length }); }
   { const pg = page({ ct_sched_key: KEY }), R = recorder({ status: 401 }, { status: 401 }); const r = await run(() => make(pg, R.f)(U));

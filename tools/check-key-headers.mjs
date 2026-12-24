@@ -40,7 +40,7 @@ console.log('A. the Control Tower token goes as x-orders-token: Online tab comma
     const R = recorder({ json: async () => ({ orders: [], updatedAt: '2026-12-23T12:00:00Z' }) });
     const logged = [];
     const r = await run(() => new Function('ordersKey', 'ORDERS_API', 'fetch', 'console',
-      "let liveOrders=null, liveOrdersAt=null, ordersSnapshot=null; const saveOrdersSnapshot=()=>{}, snapshotFresh=()=>false, liveOrdersHTML=()=>'', document={getElementById:()=>null};\n" +
+      "let liveOrders=null, liveOrdersAt=null, ordersSnapshot=null; const saveOrdersSnapshot=()=>{}, snapshotFresh=()=>false, liveOrdersHTML=()=>'', document={getElementById:()=>null}, noteOrdersFeed=()=>{}, ordersUnreached=()=>{}, ordersBadge=()=>'';\n" +
       LL + '\nreturn loadLiveOrders;')(key, BASE + '/orders', R.f, { error: (...a) => logged.push(a.map(String).join(' ')) })());
     const g = R.rec[0] || {};
     ok('live orders: exactly /orders, token as x-orders-token, and the answer read without a hitch', !r.err && !logged.length && g.u === BASE + '/orders' && hdr(g.o, 'x-orders-token') === 'K-orders', { err: r.err, logged, url: g.u });
